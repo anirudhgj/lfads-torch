@@ -1,0 +1,224 @@
+_wandb:
+  value:
+    cli_version: 0.25.1
+    e:
+      3xwsum6lhafeseii161surgrtd8m3o4c:
+        codePath: expts/run_single_syn_rate.py
+        cpu_count: 64
+        cpu_count_logical: 64
+        cudaVersion: "12.8"
+        disk:
+          /:
+            total: "33501757440"
+            used: "8683372544"
+        email: anirudh.jamkhandi@mila.quebec
+        executable: /project/6102303/anigj/lfads-torch/.venv/bin/python
+        git:
+          commit: 007a5556c78e706ba0ce47b9c4366da3dbc4fde1
+          remote: https://github.com/arsedler9/lfads-torch.git
+        gpu: NVIDIA L40S
+        gpu_count: 1
+        gpu_nvidia:
+          - architecture: Ada
+            cudaCores: 18176
+            memoryTotal: "48305799168"
+            name: NVIDIA L40S
+            uuid: GPU-dc3880c7-1093-2e01-4e60-97e4e3211ee7
+        host: kn132
+        memory:
+          total: "540453666816"
+        os: Linux-6.8.0-54-generic-x86_64-Intel-R-_Xeon-R-_Gold_6338_CPU_@_2.00GHz-with-glibc2.39
+        program: /project/6102303/anigj/lfads-torch/expts/run_single_syn_rate.py
+        python: CPython 3.9.25
+        root: /project/6102303/anigj/lfads-torch/expts/runs/lfads-torch-syn/syn_rate/260505_synRate
+        slurm:
+          cluster_name: killarney
+          conf: /cm/shared/apps/slurm/var/etc/killarney/slurm.conf
+          cpus_on_node: "16"
+          cpus_per_task: "16"
+          gpus_on_node: "1"
+          gtids: "0"
+          job_account: aip-mperich
+          job_cpus_per_node: "16"
+          job_end_time: "1777971132"
+          job_gid: "3135717"
+          job_gpus: "2"
+          job_id: "3431416"
+          job_name: baseline_expts_sep
+          job_nodelist: kn132
+          job_num_nodes: "1"
+          job_partition: gpubase_l40s_b1
+          job_qos: normal
+          job_start_time: "1777960332"
+          job_uid: "3135717"
+          job_user: anigj
+          jobid: "3431416"
+          launch_node_ipaddr: 10.1.6.104
+          localid: "0"
+          mem_per_node: "30720"
+          mpi_type: pmix
+          nnodes: "1"
+          nodeid: "0"
+          nodelist: kn132
+          nprocs: "1"
+          ntasks: "1"
+          pmix_mapping_serv: (vector,(0,1,1))
+          pmixp_abort_agent_port: "36323"
+          prio_process: "0"
+          procid: "0"
+          pty_port: "45981"
+          pty_win_col: "119"
+          pty_win_row: "15"
+          script_context: prolog_task
+          srun_comm_host: 10.1.6.104
+          srun_comm_port: "44935"
+          step_id: "4294967290"
+          step_launcher_port: "44935"
+          step_nodelist: kn121
+          step_num_nodes: "1"
+          step_num_tasks: "1"
+          step_tasks_per_node: "1"
+          stepid: "4294967290"
+          submit_dir: /project/6102303/anigj/lfads-torch/scripts
+          submit_host: kn121
+          task_pid: "4191169"
+          tasks_per_node: "1"
+          tmpdir: /tmp
+          topology_addr: ib-core1.ib-leaf2.kn132
+          topology_addr_pattern: switch.switch.node
+          tres_per_task: cpu=16
+        startedAt: "2026-05-05T05:52:34.788236Z"
+        writerId: 3xwsum6lhafeseii161surgrtd8m3o4c
+    m:
+      - "1": trainer/global_step
+        "6":
+          - 3
+        "7": []
+      - "2": "*"
+        "5": 1
+        "6":
+          - 1
+        "7": []
+    python_version: 3.9.25
+    t:
+      "1":
+        - 1
+        - 5
+        - 9
+        - 30
+        - 50
+        - 53
+      "2":
+        - 1
+        - 5
+        - 9
+        - 30
+        - 50
+        - 53
+      "3":
+        - 7
+        - 13
+        - 15
+        - 66
+      "4": 3.9.25
+      "5": 0.25.1
+      "12": 0.25.1
+      "13": linux-x86_64
+attr_keys:
+  value: []
+batch_keys:
+  value: []
+batch_size:
+  value: 64
+cell_clip:
+  value: 5
+ci_enc_dim:
+  value: 16
+ci_lag:
+  value: 1
+co_dim:
+  value: 4
+con_dim:
+  value: 16
+datafile_pattern:
+  value: /project/6102303/anigj/lfads-torch/data/syn_data.h5
+dm_ic_enc_seq_len:
+  value: 0
+dropout_rate:
+  value: 0.02
+encod_data_dim:
+  value: 200
+encod_seq_len:
+  value: 211
+ext_input_dim:
+  value: 0
+fac_dim:
+  value: 16
+gen_dim:
+  value: 16
+ic_dim:
+  value: 16
+ic_enc_dim:
+  value: 16
+ic_enc_seq_len:
+  value: 0
+ic_post_var_min:
+  value: 0.0001
+infer_aug_stack:
+  value: <lfads_torch.modules.augmentations.AugmentationStack object at 0x1554a3a949a0>
+kl_co_scale:
+  value: 1e-07
+kl_ic_scale:
+  value: 1e-07
+kl_increase_epoch:
+  value: 80
+kl_start_epoch:
+  value: 0
+l2_ci_enc_scale:
+  value: 0
+l2_con_scale:
+  value: 0
+l2_gen_scale:
+  value: 0
+l2_ic_enc_scale:
+  value: 0
+l2_increase_epoch:
+  value: 80
+l2_start_epoch:
+  value: 0
+loss_scale:
+  value: 10000
+lr_adam_beta1:
+  value: 0.9
+lr_adam_beta2:
+  value: 0.999
+lr_adam_epsilon:
+  value: 1e-08
+lr_decay:
+  value: 0.95
+lr_init:
+  value: 0.004
+lr_patience:
+  value: 6
+lr_scheduler:
+  value: false
+lr_stop:
+  value: 1e-05
+recon_reduce_mean:
+  value: true
+recon_seq_len:
+  value: 211
+reshuffle_tv_ratio:
+  value: None
+reshuffle_tv_seed:
+  value: None
+sv_rate:
+  value: 0
+sv_seed:
+  value: 0
+train_aug_stack:
+  value: <lfads_torch.modules.augmentations.AugmentationStack object at 0x1554a3a94700>
+variational:
+  value: true
+weight_decay:
+  value: 0

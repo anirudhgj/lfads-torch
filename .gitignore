@@ -133,3 +133,19 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+*.png
+
+*.h5
+*.svg
+
+*.output
+*/shell_output
+
+*.pt
+
+legacy
+*/legacy
+
+*.wandb
+*events*
+*.ckpt
