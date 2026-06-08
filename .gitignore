@@ -125,7 +125,7 @@ venv.bak/
 
 # mkdocs documentation
 /site
-
+runs
 # mypy
 .mypy_cache/
 .dmypy.json
@@ -133,3 +133,14 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+*.h5
+*.png
+*.ckpt
+*.error
+*.output
+*.svg
+*.wandb
+/wandb
+*.pt
+/legacy

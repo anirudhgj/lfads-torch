@@ -1,0 +1,5 @@
+[flake8]
+max-line-length = 88
+per-file-ignores =
+    expts/*.py: E402, E501, F401
+    scripts/*.py: E402, E501

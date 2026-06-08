@@ -85,6 +85,8 @@ def run_model(
         # Restore the best checkpoint if necessary - otherwise, use last checkpoint
         if config.posterior_sampling.use_best_ckpt:
             ckpt_path = trainer.checkpoint_callback.best_model_path
+            if not ckpt_path:
+                ckpt_path = trainer.checkpoint_callback.last_model_path
             model.load_state_dict(torch.load(ckpt_path)["state_dict"])
     else:
         if checkpoint_dir:

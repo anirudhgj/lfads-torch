@@ -7,6 +7,7 @@ import torch
 from PIL import Image
 from sklearn.decomposition import PCA
 
+from .metrics import r2_score
 from .utils import send_batch_to_device
 
 plt.switch_backend("Agg")
@@ -239,3 +240,80 @@ class TestEval(pl.Callback):
             test_output.output_params[:, :esl, :edd],
         )
         pl_module.log("test/recon", test_recon)
+
+
+class R2AndICPlot(pl.Callback):
+    """Logs full-dataset R2 score and a 2D PCA scatter of IC encoder outputs
+    to all image loggers (TensorBoard / W&B) each `log_every_n_epochs` epochs.
+    """
+
+    def __init__(self, log_every_n_epochs=10):
+        self.log_every_n_epochs = log_every_n_epochs
+
+    def on_validation_epoch_end(self, trainer, pl_module):
+        if (trainer.current_epoch % self.log_every_n_epochs) != 0:
+            return
+
+        pred_dls = trainer.datamodule.predict_dataloader()
+        # predict_dataloader returns {session: {"train": dl, "valid": dl, ...}}
+        dataloaders = {s: dls["valid"] for s, dls in pred_dls.items()}
+
+        for s, dataloader in dataloaders.items():
+            all_ic_means, all_preds, all_targets = [], [], []
+
+            for batch in dataloader:
+                batch = send_batch_to_device({s: batch}, pl_module.device)
+                sb = batch[s][0]  # SessionBatch on device
+                with torch.no_grad():
+                    output = pl_module.predict_step(
+                        batch, None, sample_posteriors=False
+                    )[s]
+                all_ic_means.append(output.ic_mean.detach().cpu())
+                all_preds.append(output.output_params.detach().cpu())
+                all_targets.append(sb.recon_data.detach().cpu())
+
+            ic_means = torch.cat(all_ic_means)  # (n_trials, ic_dim)
+            preds = torch.cat(all_preds)  # (n_trials, n_time, n_neurons)
+            targets = torch.cat(all_targets)  # (n_trials, n_time, n_neurons)
+
+            # --- R2 over full validation set ---
+            preds_flat = preds.reshape(-1, preds.shape[-1])
+            targets_flat = targets.reshape(-1, targets.shape[-1])
+            # Mask neurons with zero variance to avoid 0/0 = NaN
+            ss_tot = torch.sum((targets_flat - targets_flat.mean(0)) ** 2, dim=0)
+            valid_neurons = ss_tot > 0
+            r2 = r2_score(
+                preds_flat[:, valid_neurons], targets_flat[:, valid_neurons]
+            ).item()
+            pl_module.log(
+                f"valid/r2_full/sess{s}",
+                r2,
+                on_step=False,
+                on_epoch=True,
+            )
+
+            # --- 2D PCA of IC means ---
+            if not has_image_loggers(trainer.loggers):
+                continue
+
+            ic_np = ic_means.numpy()
+            n_components = min(2, ic_np.shape[-1])
+            pca = PCA(n_components=n_components)
+            ic_2d = pca.fit_transform(ic_np)
+            explained = pca.explained_variance_ratio_
+
+            fig, ax = plt.subplots(figsize=(6, 6))
+            ax.scatter(ic_2d[:, 0], ic_2d[:, 1], alpha=0.5, s=8, linewidths=0)
+            ax.set_xlabel(f"PC1 ({explained[0]:.1%})")
+            ax.set_ylabel(f"PC2 ({explained[1]:.1%})")
+            ax.set_title(
+                f"IC encoder — 2D PCA  (sess{s}, epoch {trainer.current_epoch})"
+            )
+            plt.tight_layout()
+            log_figure(
+                trainer.loggers,
+                f"ic_pca/sess{s}",
+                fig,
+                trainer.global_step,
+            )
+            plt.close(fig)

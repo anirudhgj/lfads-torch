@@ -34,6 +34,9 @@ callbacks:
   learning_rate_monitor:
     _target_: pytorch_lightning.callbacks.LearningRateMonitor
     logging_interval: epoch
+  r2_and_ic_plot:
+    _target_: lfads_torch.callbacks.R2AndICPlot
+    log_every_n_epochs: 10
 
 logger:
   csv_logger:
@@ -46,6 +49,11 @@ logger:
     save_dir: "."
     version: ""
     name: ""
+  wandb_logger:
+    _target_: pytorch_lightning.loggers.WandbLogger
+    project: null # Overwrite with PROJECT_STR in the run script
+    name: null # Overwrite with RUN_TAG in the run script
+    tags: []
 
 posterior_sampling:
   use_best_ckpt: True
